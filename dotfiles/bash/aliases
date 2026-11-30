@@ -652,6 +652,9 @@ alias obsidian="obsidian --force-device-scale-factor=1"
 
 # Open Obsidian files from terminal
 obsi() {
+    printf "OPENING IN OBSIDIAN:\n\n" >&2
+    printf "%s\n" "$@" >&2
+    printf "\n" >&2
     local target
     while [[ -n "$1" ]]
     do
