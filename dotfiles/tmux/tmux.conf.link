@@ -29,6 +29,11 @@ unbind-key Q
 bind-key Q select-pane -e\; display-message "pane input enabled"
 
 
+# Show pane size when asked
+unbind-key S
+bind-key S display-message -p '#{session_name}:#{window_index}.#{pane_index}: #{pane_width}x#{pane_height} chars'
+
+
 # Truncate long window titles
 set -gw window-status-format "#{window_index}:#{=-15:window_name}#{window_flags}"
 set -gw window-status-current-format "#{window_index}:#{=-15:window_name}#{window_flags}"
