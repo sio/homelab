@@ -90,7 +90,7 @@ endfunction
 " Wrap lines automatically for Markdown files
 "   Obsidian wraps lines itself, so don't hard-wrap inside a vault
 au FileType markdown setlocal textwidth=78 wrap
-au FileType markdown if IsObsidianVault() | setlocal textwidth=0 | endif
+au FileType markdown if IsObsidianVault() | setlocal textwidth=0 noexpandtab | endif
 
 " Write narrow commit messages to show up nicely in Gerrit
 au FileType gitcommit setlocal textwidth=72
