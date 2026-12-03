@@ -70,8 +70,27 @@ au FocusGained,BufEnter,CursorHold,CursorHoldI *
 " Makefile and Go require Tab indentation
 au Filetype make,go setlocal noexpandtab
 
+" Returns 1 if the current file is inside an Obsidian vault, i.e. there is an
+" .obsidian directory in this file's path or any parent, 0 otherwise
+function! IsObsidianVault()
+    let dir = expand('%:p:h')
+    while 1
+        if isdirectory(dir . '/.obsidian')
+            return 1
+        endif
+        let parent = fnamemodify(dir, ':h')
+        if parent ==# dir
+            break
+        endif
+        let dir = parent
+    endwhile
+    return 0
+endfunction
+
 " Wrap lines automatically for Markdown files
+"   Obsidian wraps lines itself, so don't hard-wrap inside a vault
 au FileType markdown setlocal textwidth=78 wrap
+au FileType markdown if IsObsidianVault() | setlocal textwidth=0 | endif
 
 " Write narrow commit messages to show up nicely in Gerrit
 au FileType gitcommit setlocal textwidth=72
